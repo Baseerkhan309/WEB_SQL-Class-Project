@@ -1,3 +1,7 @@
+require("dotenv").config();
+
+password: process.env.DB_PASSWORD
+
 const { fakerDE: faker } = require('@faker-js/faker');
 const mysql = require('mysql2');
 const express = require('express');
@@ -10,12 +14,11 @@ app.use(express.urlencoded({extended : true}));
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "/views"));
 
-
 const access = {
   host: 'localhost',
   user:'root',
   database: 'app',
-  password: 'Baseer@123'
+  password: process.env.DB_PASSWORD
 };
 
 const connection = mysql.createConnection(access);
